@@ -1,0 +1,366 @@
+{
+  "methodology": {
+    "primary_metric": "arr",
+    "impact_definition": {
+      "direct_correlation": "Statistical correlation between outbound engagement and ARR",
+      "segment_comparison": "ARR differences between companies with/without outbound activity",
+      "engagement_influence": "ARR variation by engagement quality (open/click/reply rates)",
+      "temporal_impact": "ARR changes following outbound campaign launches"
+    },
+    "control_variables": [
+      "company_size",
+      "industry_normalized",
+      "country",
+      "signup_date",
+      "deal_stage",
+      "feature_event_count"
+    ],
+    "engagement_metrics": [
+      "total_emails_sent",
+      "open_rate",
+      "click_rate",
+      "reply_rate",
+      "engagement_score",
+      "campaign_count"
+    ],
+    "statistical_tests": [
+      "correlation_analysis",
+      "mann_whitney_u",
+      "t_test_independent",
+      "linear_regression",
+      "segment_analysis"
+    ],
+    "significance_threshold": 0.05
+  },
+  "data_overview": {
+    "total_companies": 2000,
+    "companies_with_outbound": 1985,
+    "total_outbound_records": 19978,
+    "outbound_coverage_rate": 0.9925
+  },
+  "correlation_analysis": {
+    "correlation_matrix": "                          arr  total_emails_sent  open_rate  click_rate  \\\narr                  1.000000           0.018141  -0.062019   -0.034379   \ntotal_emails_sent    0.018141           1.000000   0.044625    0.034518   \nopen_rate           -0.062019           0.044625   1.000000    0.336209   \nclick_rate          -0.034379           0.034518   0.336209    1.000000   \nreply_rate          -0.002793          -0.005905   0.218216   -0.002022   \nengagement_score    -0.055460           0.042898   0.826530    0.736162   \ncampaign_count       0.020895           0.957385   0.051406    0.031312   \nemployee_count      -0.006285          -0.033538   0.007841   -0.006096   \nlogins_last_30d     -0.002109           0.073419   0.033536    0.007799   \nfeature_event_count -0.002051           0.034747   0.013803   -0.011749   \n\n                     reply_rate  engagement_score  campaign_count  \\\narr                   -0.002793         -0.055460        0.020895   \ntotal_emails_sent     -0.005905          0.042898        0.957385   \nopen_rate              0.218216          0.826530        0.051406   \nclick_rate            -0.002022          0.736162        0.031312   \nreply_rate             1.000000          0.416624       -0.002042   \nengagement_score       0.416624          1.000000        0.046226   \ncampaign_count        -0.002042          0.046226        1.000000   \nemployee_count         0.025117          0.008562       -0.037036   \nlogins_last_30d        0.023402          0.030516        0.072117   \nfeature_event_count    0.064684          0.020478        0.039793   \n\n                     employee_count  logins_last_30d  feature_event_count  \narr                       -0.006285        -0.002109            -0.002051  \ntotal_emails_sent         -0.033538         0.073419             0.034747  \nopen_rate                  0.007841         0.033536             0.013803  \nclick_rate                -0.006096         0.007799            -0.011749  \nreply_rate                 0.025117         0.023402             0.064684  \nengagement_score           0.008562         0.030516             0.020478  \ncampaign_count            -0.037036         0.072117             0.039793  \nemployee_count             1.000000         0.001080            -0.018700  \nlogins_last_30d            0.001080         1.000000            -0.005588  \nfeature_event_count       -0.018700        -0.005588             1.000000  ",
+    "arr_correlations": "arr                    1.000000\nopen_rate             -0.062019\nengagement_score      -0.055460\nclick_rate            -0.034379\ncampaign_count         0.020895\ntotal_emails_sent      0.018141\nemployee_count        -0.006285\nreply_rate            -0.002793\nlogins_last_30d       -0.002109\nfeature_event_count   -0.002051\nName: arr, dtype: float64",
+    "significance_tests": {
+      "total_emails_sent": {
+        "correlation": 0.018141117545401833,
+        "p_value": 0.4174489696967554,
+        "significant": "False",
+        "sample_size": 2000
+      },
+      "open_rate": {
+        "correlation": -0.062019279633549924,
+        "p_value": 0.005528262294765842,
+        "significant": "True",
+        "sample_size": 2000
+      },
+      "click_rate": {
+        "correlation": -0.034379308056090616,
+        "p_value": 0.12429759021367728,
+        "significant": "False",
+        "sample_size": 2000
+      },
+      "reply_rate": {
+        "correlation": -0.002792912740588644,
+        "p_value": 0.9006620858967943,
+        "significant": "False",
+        "sample_size": 2000
+      },
+      "engagement_score": {
+        "correlation": -0.055460030486706564,
+        "p_value": 0.01311590286308858,
+        "significant": "True",
+        "sample_size": 2000
+      },
+      "campaign_count": {
+        "correlation": 0.020894742920442293,
+        "p_value": 0.3503250046266507,
+        "significant": "False",
+        "sample_size": 2000
+      },
+      "employee_count": {
+        "correlation": -0.006285274330099076,
+        "p_value": 0.7787770846381861,
+        "significant": "False",
+        "sample_size": 2000
+      },
+      "logins_last_30d": {
+        "correlation": -0.0021092525387321776,
+        "p_value": 0.9248948600864341,
+        "significant": "False",
+        "sample_size": 2000
+      },
+      "feature_event_count": {
+        "correlation": -0.0020505123934197976,
+        "p_value": 0.9269805194971428,
+        "significant": "False",
+        "sample_size": 2000
+      }
+    },
+    "strongest_positive_correlation": "campaign_count",
+    "strongest_negative_correlation": "open_rate"
+  },
+  "outbound_comparison": {
+    "sample_sizes": {
+      "with_outbound": 1985,
+      "without_outbound": 15
+    },
+    "statistical_tests": {
+      "arr": {
+        "with_outbound_mean": 49162.08682619647,
+        "without_outbound_mean": 44342.174,
+        "with_outbound_median": 49298.48,
+        "without_outbound_median": 30461.77,
+        "mann_whitney_p": 0.5227747606834063,
+        "ttest_p": 0.5828729053483478,
+        "significant": "False",
+        "effect_size": 0.1550939720688281,
+        "sample_sizes": [
+          1985,
+          15
+        ]
+      },
+      "employee_count": {
+        "with_outbound_mean": 2544.329974811083,
+        "without_outbound_mean": 2646.6666666666665,
+        "with_outbound_median": 2525.0,
+        "without_outbound_median": 2469.0,
+        "mann_whitney_p": 0.8194839847004834,
+        "ttest_p": 0.7380546819294463,
+        "significant": "False",
+        "effect_size": -0.07856478898711762,
+        "sample_sizes": [
+          1985,
+          15
+        ]
+      },
+      "logins_last_30d": {
+        "with_outbound_mean": 397.3345088161209,
+        "without_outbound_mean": 423.6666666666667,
+        "with_outbound_median": 405.0,
+        "without_outbound_median": 323.0,
+        "mann_whitney_p": 0.63283838285491,
+        "ttest_p": 0.6912015632662016,
+        "significant": "False",
+        "effect_size": -0.1081405942940735,
+        "sample_sizes": [
+          1985,
+          15
+        ]
+      },
+      "feature_event_count": {
+        "with_outbound_mean": 1474.9491183879093,
+        "without_outbound_mean": 1037.8666666666666,
+        "with_outbound_median": 1468.0,
+        "without_outbound_median": 626.0,
+        "mann_whitney_p": 0.05144604225367746,
+        "ttest_p": 0.04007773614908198,
+        "significant": "False",
+        "effect_size": 0.5421160566754318,
+        "sample_sizes": [
+          1985,
+          15
+        ]
+      }
+    },
+    "segment_analysis": {
+      "by_industry": {
+        "Other": {
+          "with_outbound_mean_arr": 49365.82922288181,
+          "without_outbound_mean_arr": 44342.174,
+          "arr_difference": 5023.655222881811,
+          "sample_sizes": [
+            1853,
+            15
+          ]
+        }
+      },
+      "by_company_size": {
+        "Enterprise (1000+)": {
+          "with_outbound_mean_arr": 49266.96549845202,
+          "without_outbound_mean_arr": 41237.361428571436,
+          "arr_difference": 8029.604069880581,
+          "sample_sizes": [
+            1615,
+            14
+          ]
+        },
+        "Large (251-1000)": {
+          "with_outbound_mean_arr": 48601.71510869566,
+          "without_outbound_mean_arr": 87809.55,
+          "arr_difference": -39207.834891304345,
+          "sample_sizes": [
+            276,
+            1
+          ]
+        }
+      }
+    },
+    "summary_insights": [
+      "No statistically significant ARR difference between companies with/without outbound activity",
+      "Medium effect size detected for feature_event_count (Cohen's d = 0.54)"
+    ]
+  },
+  "engagement_quality": {
+    "engagement_bucket_analysis": {
+      "Low": {
+        "count": 357,
+        "mean_arr": 52551.86198879551,
+        "median_arr": 55756.59,
+        "std_arr": 28201.298495075578,
+        "mean_engagement_score": 0.12712731793227258
+      },
+      "Medium-Low": {
+        "count": 1347,
+        "mean_arr": 48897.06795842613,
+        "median_arr": 49169.62,
+        "std_arr": 29089.854950024655,
+        "mean_engagement_score": 0.25880597843092057
+      },
+      "Medium-High": {
+        "count": 266,
+        "mean_arr": 45667.46766917293,
+        "median_arr": 43346.145000000004,
+        "std_arr": 28768.15727870297,
+        "mean_engagement_score": 0.39986634836928137
+      },
+      "High": {
+        "count": 15,
+        "mean_arr": 54255.37866666667,
+        "median_arr": 52237.36,
+        "std_arr": 22217.636405430218,
+        "mean_engagement_score": 0.5926666666666666
+      }
+    },
+    "regression_analysis": {
+      "r2_score": -0.006482621487684304,
+      "coefficients": {
+        "open_rate": -13043.966669396976,
+        "click_rate": -2032.1894497038413,
+        "reply_rate": 1812.455434204026,
+        "total_emails_sent": 31.546443615345865
+      },
+      "intercept": 57199.90209586824,
+      "feature_importance": {
+        "open_rate": 0.7709128172308581,
+        "click_rate": 0.12010463791613181,
+        "reply_rate": 0.10711811524064549,
+        "total_emails_sent": 0.00186442961236461
+      },
+      "sample_size": 1985
+    },
+    "insights": [
+      "'High' engagement companies have highest average ARR ($54,255)",
+      "ARR difference between highest and lowest engagement: $8,588"
+    ]
+  },
+  "roi_analysis": {
+    "overall_metrics": {
+      "total_emails_sent": 19978.0,
+      "total_campaign_cost": 39956.0,
+      "total_attributed_arr": 28238994.94761273,
+      "overall_roi": 705.752301221662,
+      "roi_multiple": 706.752301221662
+    },
+    "acquisition_metrics": {
+      "companies_engaged": 888,
+      "customer_acquisition_cost": 44.9954954954955,
+      "average_ltv": 14588.386815438651,
+      "ltv_cac_ratio": 324.2188280135529
+    },
+    "segment_roi": {
+      "industry_normalized": {
+        "Other": {
+          "roi": 708.3853303166486,
+          "attributed_arr": 26471422.986096058,
+          "cost": 37316.0,
+          "companies": 1853
+        },
+        "Manufacturing": {
+          "roi": 570.4952717391304,
+          "attributed_arr": 368042.955,
+          "cost": 644.0,
+          "companies": 29
+        },
+        "Professional Services": {
+          "roi": 730.0396615384615,
+          "attributed_arr": 285105.468,
+          "cost": 390.0,
+          "companies": 19
+        },
+        "Healthcare": {
+          "roi": 725.2186762889688,
+          "attributed_arr": 403777.5840166667,
+          "cost": 556.0,
+          "companies": 33
+        },
+        "Retail": {
+          "roi": 924.7235578898226,
+          "attributed_arr": 283271.4087142857,
+          "cost": 306.0,
+          "companies": 18
+        },
+        "Finance": {
+          "roi": 712.2890079787232,
+          "attributed_arr": 268196.66699999996,
+          "cost": 376.0,
+          "companies": 17
+        },
+        "Technology": {
+          "roi": 431.54858365683225,
+          "attributed_arr": 159177.87878571427,
+          "cost": 368.0,
+          "companies": 16
+        }
+      },
+      "company_size": {
+        "Enterprise (1000+)": {
+          "roi": 710.5594476059748,
+          "attributed_arr": 23014678.77336765,
+          "cost": 32344.0,
+          "companies": 1615
+        },
+        "Large (251-1000)": {
+          "roi": 684.904536755233,
+          "attributed_arr": 3875360.6326670665,
+          "cost": 5650.0,
+          "companies": 276
+        },
+        "Small (1-50)": {
+          "roi": 718.4892310307802,
+          "attributed_arr": 365500.52936363633,
+          "cost": 508.0,
+          "companies": 24
+        },
+        "Medium (51-250)": {
+          "roi": 675.3789630085109,
+          "attributed_arr": 983455.0122143748,
+          "cost": 1454.0,
+          "companies": 70
+        }
+      }
+    },
+    "insights": [
+      "Excellent ROI: Outbound campaigns generating 70575% return",
+      "Strong unit economics: LTV:CAC ratio of 324.2x",
+      "Top performing industry: Retail (92472% ROI)"
+    ]
+  },
+  "executive_summary": {
+    "key_findings": [
+      "Strongest outbound-ARR correlation: -0.062",
+      "Overall outbound ROI: 70575.2%"
+    ],
+    "recommendations": [
+      "Focus outbound efforts on highest-engagement segments",
+      "Optimize campaigns for reply generation over volume",
+      "Implement attribution tracking for more precise ROI measurement",
+      "A/B test messaging across different industry segments"
+    ],
+    "metrics_snapshot": {
+      "total_attributed_arr": 28238994.94761273,
+      "campaign_roi": 705.752301221662,
+      "ltv_cac_ratio": 324.2188280135529
+    }
+  }
+}
